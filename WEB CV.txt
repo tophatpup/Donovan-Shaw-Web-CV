@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Donovan Shaw - CV</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { 
+      height: 100%; 
+      margin: 0; 
+      overflow: hidden; /* Prevent double scrollbars */
+    }
+    * { box-sizing: border-box; }
+    .font-heading { font-family: 'DM Serif Display', serif; }
+    .font-body { font-family: 'Outfit', sans-serif; }
+    
+    /* Main scrolling container */
+    #app-wrapper {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+      scroll-behavior: smooth;
+    }
+
+    /* Responsive Typography */
+    @media (max-width: 640px) {
+      html { font-size: 14px; }
+    }
+    @media (min-width: 641px) and (max-width: 1024px) {
+      html { font-size: 15px; }
+    }
+    @media (min-width: 1025px) {
+      html { font-size: 16px; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .anim-fade-up { animation: fadeUp 0.7s ease-out both; }
+    .anim-slide-right { animation: slideRight 0.6s ease-out both; }
+    .anim-scale-in { animation: scaleIn 0.5s ease-out both; }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-color, #D4AF37);
+      background: var(--bg-color, #FFFFFF);
+    }
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: -22px;
+      top: 26px;
+      width: 2px;
+      height: calc(100% - 10px);
+      background: var(--accent-color, #D4AF37);
+      opacity: 0.3;
+    }
+    .timeline-item:last-child::after { display: none; }
+
+    .skill-tag {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .skill-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    .section-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .section-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F5F5F5; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+
+    /* Carousel Styles */
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      touch-action: pan-y pinch-zoom; /* Allow vertical scrolling while in carousel */
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .carousel-slide {
+      min-width: 100%;
+      flex-shrink: 0;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #D4AF37;
+      color: #1A1A40;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 10;
+    }
+    .carousel-btn:hover {
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+    .carousel-btn.prev { left: 8px; }
+    .carousel-btn.next { right: 8px; }
+    @media (max-width: 640px) {
+      .carousel-btn {
+        width: 32px;
+        height: 32px;
+      }
+      .carousel-btn.prev { left: 4px; }
+      .carousel-btn.next { right: 4px; }
+    }
+    .carousel-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #D4AF3740;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .carousel-dot.active {
+      background: #D4AF37;
+      border-color: #1A1A40;
+    }
+
+    /* Gallery Styles */
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 26, 64, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* Social Icons */
+    .social-icon {
+      position: relative;
+      overflow: hidden;
+    }
+    .social-icon::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #D4AF37;
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.3s ease;
+      z-index: -1;
+    }
+    .social-icon:hover::before {
+      transform: scale(1);
+    }
+    .social-icon:hover i {
+      color: #1A1A40;
+      transform: scale(1.15);
+    }
+
+    /* Ensure content is scrollable */
+    main {
+      flex: 1 0 auto;
+    }
+    
+    footer {
+      flex-shrink: 0;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body style="height: 100%; overflow: hidden; margin: 0;" class="font-body">
+  <div id="app-wrapper" style="background: #F5F5F5;">
+    <!-- Hero Section -->
+    <header class="relative w-full overflow-hidden" style="background: linear-gradient(135deg, #1A1A40 0%, #242856 50%, #1A1A40 100%);">
+      <!-- Decorative geometric shapes -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-4 sm:top-10 right-4 sm:right-10 w-32 sm:w-64 h-32 sm:h-64 rounded-full opacity-5" style="background: #D4AF37;"></div>
+        <div class="absolute bottom-0 left-0 w-48 sm:w-96 h-48 sm:h-96 rounded-full opacity-5" style="background: #D4AF37; transform: translate(-50%, 50%);"></div>
+        <div class="hidden sm:block absolute top-1/2 right-1/4 w-32 h-32 rotate-45 opacity-5" style="background: #D4AF37;"></div>
+      </div>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-16 md:py-24">
+        <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8 md:gap-12">
+          <!-- Avatar -->
+          <div class="anim-scale-in flex-shrink-0">
+            <div class="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-full flex items-center justify-center text-3xl sm:text-5xl md:text-6xl font-heading overflow-hidden" style="background: linear-gradient(135deg, #D4AF37, #C49B2F); color: #1A1A40; box-shadow: 0 0 0 3px #1A1A40, 0 0 0 5px #D4AF37;">
+              <img src="https://static.wixstatic.com/media/bc8184_38f1b521b6e6424fb17c329464a9cb16~mv2.png" alt="Donovan Shaw" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="console.error('Avatar image failed to load:', this.src); this.parentElement.innerHTML = '<span id=\u0022avatar-initials\u0022>DS</span>'; this.parentElement.style.background = 'linear-gradient(135deg, #D4AF37, #C49B2F)'; document.getElementById('avatar-initials').textContent = 'DS';">
+            </div>
+          </div>
+          <!-- Hero Text -->
+          <div class="text-center md:text-left flex-1">
+            <h1 id="hero-name" class="font-heading text-2xl sm:text-4xl md:text-5xl lg:text-6xl anim-fade-up" style="color: #FFFFFF; line-height: 1.2;">Donovan Shaw</h1>
+            <p id="hero-title" class="text-xs sm:text-base md:text-lg lg:text-xl mt-2 sm:mt-3 anim-fade-up font-light tracking-wide" style="color: #D4AF37; animation-delay: 0.15s; line-height: 1.4;">Tour Guide | Sales Executive | Hospitality Professional</p>
+            <div class="flex flex-col sm:flex-row flex-wrap justify-center md:justify-start gap-2 sm:gap-3 md:gap-4 mt-4 sm:mt-6 anim-fade-up text-xs sm:text-sm" style="animation-delay: 0.3s;">
+              <span class="flex items-center justify-center sm:justify-start gap-2" style="color: #E0E0E0;"> <i data-lucide="phone" style="width:14px;height:14px;color:#D4AF37; flex-shrink: 0;"></i> <span id="hero-phone" class="truncate">065 8912 149</span> </span> 
+              <span class="flex items-center justify-center sm:justify-start gap-2" style="color: #E0E0E0;"> <i data-lucide="mail" style="width:14px;height:14px;color:#D4AF37; flex-shrink: 0;"></i> <span id="hero-email" class="truncate">twdshuttleandtours@gmail.com</span> </span> 
+              <span class="flex items-center justify-center sm:justify-start gap-2" style="color: #E0E0E0;"> <i data-lucide="map-pin" style="width:14px;height:14px;color:#D4AF37; flex-shrink: 0;"></i> <span id="hero-location" class="truncate">Cape Town, South Africa</span> </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Wave divider -->
+      <svg class="w-full" viewbox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display:block; margin-bottom:-1px;">
+        <path d="M0 30C360 60 720 0 1080 30C1260 45 1380 40 1440 35V60H0V30Z" fill="#F5F5F5" />
+      </svg>
+    </header>
+    
+    <main class="w-full" style="background: #F5F5F5;">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-16 pt-8 sm:pt-16">
+        <!-- Professional Summary -->
+        <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 md:p-8 mb-6 sm:mb-8 anim-fade-up" style="background: #FFFFFF; border: 1px solid #D4AF37; animation-delay: 0.1s;">
+          <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-5">
+            <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+              <i data-lucide="user" style="width:18px;height:18px;color:#D4AF37;"></i>
+            </div>
+            <h2 class="font-heading text-xl sm:text-2xl" style="color: #1A1A40;">Professional Summary</h2>
+          </div>
+          <p id="summary-text" class="leading-relaxed font-light text-sm sm:text-base" style="color: #333333;">Passionate tourism and sales professional with over a decade of experience in guiding, hospitality, and automotive sales. Skilled at creating memorable client experiences, blending deep local knowledge with exceptional customer service. Proven ability to build trust, drive sales, and deliver tours that showcase the beauty and culture of South Africa. Enthusiastic about continuous learning, multilingual growth, and inspiring clients through authentic storytelling.</p>
+        </section>
+        
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6 sm:gap-8">
+          <!-- Left Column - Skills & Education -->
+          <div class="md:col-span-2 space-y-6 sm:space-y-8">
+            <!-- Core Skills -->
+            <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 anim-slide-right" style="background: #FFFFFF; border: 1px solid #D4AF37; animation-delay: 0.2s;">
+              <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-5">
+                <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+                  <i data-lucide="zap" style="width:18px;height:18px;color:#D4AF37;"></i>
+                </div>
+                <h2 class="font-heading text-lg sm:text-xl" style="color: #1A1A40;">Core Skills</h2>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="skill-tag px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background: #D4AF3715; color: #D4AF37; border: 1px solid #D4AF37;">Wine Tours</span> 
+                <span class="skill-tag px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background: #D4AF3715; color: #D4AF37; border: 1px solid #D4AF37;">Sommelier</span> 
+                <span class="skill-tag px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background: #D4AF3715; color: #D4AF37; border: 1px solid #D4AF37;">Cultural Guiding</span> 
+                <span class="skill-tag px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background: #D4AF3715; color: #D4AF37; border: 1px solid #D4AF37;">Client Experience</span> 
+                <span class="skill-tag px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background: #D4AF3715; color: #D4AF37; border: 1px solid #D4AF37;">Sales &amp; Negotiation</span> 
+                <span class="skill-tag px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background: #D4AF3715; color: #D4AF37; border: 1px solid #D4AF37;">CRM</span> 
+                <span class="skill-tag px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background: #D4AF3715; color: #D4AF37; border: 1px solid #D4AF37;">Shuttle Operations</span> 
+                <span class="skill-tag px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background: #D4AF3715; color: #D4AF37; border: 1px solid #D4AF37;">First Aid</span> 
+                <span class="skill-tag px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium" style="background: #D4AF3715; color: #D4AF37; border: 1px solid #D4AF37;">PDP Licensed</span>
+              </div>
+            </section>
+            
+            <!-- Languages -->
+            <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 anim-slide-right" style="background: #FFFFFF; border: 1px solid #D4AF37; animation-delay: 0.3s;">
+              <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-5">
+                <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+                  <i data-lucide="globe" style="width:18px;height:18px;color:#D4AF37;"></i>
+                </div>
+                <h2 class="font-heading text-lg sm:text-xl" style="color: #1A1A40;">Languages</h2>
+              </div>
+              <div class="space-y-2 sm:space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1"><span style="color: #1A1A40;">English</span> <span style="color: #D4AF37;">Native</span></div>
+                  <div class="h-2 rounded-full overflow-hidden" style="background: #E0E0E0;">
+                    <div class="h-full rounded-full" style="width: 100%; background: #D4AF37;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm mb-1"><span style="color: #1A1A40;">Afrikaans</span> <span style="color: #D4AF37;">Fluent</span></div>
+                  <div class="h-2 rounded-full overflow-hidden" style="background: #E0E0E0;">
+                    <div class="h-full rounded-full" style="width: 85%; background: #D4AF37;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm"><span style="color: #1A1A40;">German</span> <span style="color: #999999;">Aspiring</span></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm"><span style="color: #1A1A40;">Spanish</span> <span style="color: #999999;">Aspiring</span></div>
+                </div>
+              </div>
+            </section>
+            
+            <!-- Education -->
+            <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 anim-slide-right" style="background: #FFFFFF; border: 1px solid #D4AF37; animation-delay: 0.4s;">
+              <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-5">
+                <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+                  <i data-lucide="graduation-cap" style="width:18px;height:18px;color:#D4AF37;"></i>
+                </div>
+                <h2 class="font-heading text-lg sm:text-xl" style="color: #1A1A40;">Education</h2>
+              </div>
+              <div class="space-y-2 sm:space-y-4">
+                <div class="p-2 sm:p-3 rounded-lg" style="background: #D4AF3715;">
+                  <p class="font-medium text-xs sm:text-sm" style="color: #D4AF37;">Cape Wine Academy</p>
+                  <p class="text-xs sm:text-sm" style="color: #666666;">Wine Certification</p>
+                </div>
+                <div class="p-2 sm:p-3 rounded-lg" style="background: #D4AF3715;">
+                  <p class="font-medium text-xs sm:text-sm" style="color: #D4AF37;">Academy of Guiding</p>
+                  <p class="text-xs sm:text-sm" style="color: #666666;">Tour Guide Certificate (Western Cape + PE)</p>
+                </div>
+                <div class="p-2 sm:p-3 rounded-lg" style="background: #D4AF3715;">
+                  <p class="font-medium text-xs sm:text-sm" style="color: #D4AF37;">First Aid Certification</p>
+                  <p class="text-xs sm:text-sm" style="color: #666666;">Emergency Response Trained</p>
+                </div>
+                <div class="p-2 sm:p-3 rounded-lg" style="background: #D4AF3715;">
+                  <p class="font-medium text-xs sm:text-sm" style="color: #D4AF37;">Salt River Senior Secondary</p>
+                  <p class="text-xs sm:text-sm" style="color: #666666;">Matric – Bachelors Pass</p>
+                </div>
+              </div>
+            </section>
+            
+            <!-- Personal -->
+            <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 anim-slide-right" style="background: #FFFFFF; border: 1px solid #D4AF37; animation-delay: 0.5s;">
+              <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-5">
+                <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+                  <i data-lucide="award" style="width:18px;height:18px;color:#D4AF37;"></i>
+                </div>
+                <h2 class="font-heading text-lg sm:text-xl" style="color: #1A1A40;">Key Achievements</h2>
+              </div>
+              <div class="space-y-2 sm:space-y-3">
+                <div class="p-2 sm:p-3 rounded-lg" style="background: #D4AF3715;">
+                  <p id="achievement-1" class="text-xs sm:text-sm font-light" style="color: #666666;">Marathon runner with Comrades ambitions</p>
+                </div>
+                <div class="p-2 sm:p-3 rounded-lg" style="background: #D4AF3715;">
+                  <p id="achievement-2" class="text-xs sm:text-sm font-light" style="color: #666666;">Founded and operated successful shuttle business</p>
+                </div>
+                <div class="p-2 sm:p-3 rounded-lg" style="background: #D4AF3715;">
+                  <p id="achievement-3" class="text-xs sm:text-sm font-light" style="color: #666666;">Fluent in English &amp; Afrikaans, aspiring polyglot</p>
+                </div>
+              </div>
+            </section>
+            
+            <!-- Fun & Personality -->
+            <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 anim-slide-right" style="background: #FFFFFF; border: 1px solid #D4AF37; animation-delay: 0.55s;">
+              <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-5">
+                <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+                  <i data-lucide="smile" style="width:18px;height:18px;color:#D4AF37;"></i>
+                </div>
+                <h2 class="font-heading text-lg sm:text-xl" style="color: #1A1A40;">Fun &amp; Personality</h2>
+              </div>
+              <p class="text-xs sm:text-sm font-light leading-relaxed" style="color: #666666;">When I'm not guiding visitors through South Africa's scenic landscapes or tasting the finest wines, you'll find me running marathons and dreaming of the Comrades. Running taught me discipline, focus, and resilience—skills I bring to every tour and client interaction. I'm endlessly curious about hidden gems across the country and passionate about mastering new languages to better connect with guests from around the world.</p>
+            </section>
+          </div>
+          
+          <!-- Right Column - Experience Timeline -->
+          <div class="md:col-span-3">
+            <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 md:p-8 anim-fade-up" style="background: #FFFFFF; border: 1px solid #D4AF37; animation-delay: 0.2s;">
+              <div class="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+                <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+                  <i data-lucide="briefcase" style="width:18px;height:18px;color:#D4AF37;"></i>
+                </div>
+                <h2 class="font-heading text-xl sm:text-2xl" style="color: #1A1A40;">Professional Experience</h2>
+              </div>
+              <div class="relative ml-4 sm:ml-7 space-y-6 sm:space-y-8">
+                <!-- Along the Shaws Tours -->
+                <div class="timeline-item relative pl-4 sm:pl-6" style="--accent-color: #D4AF37; --bg-color: #FFFFFF;">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 sm:mb-2">
+                    <h3 class="font-semibold text-base sm:text-lg" style="color: #1A1A40;">Owner &amp; Founder</h3>
+                    <span class="text-xs font-medium px-2 sm:px-3 py-1 rounded-full mt-1 sm:mt-0 inline-block w-fit" style="background: #D4AF3715; color: #D4AF37;">2020 – Present</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium mb-1 sm:mb-2" style="color: #D4AF37;">Along the Shaws Tours</p>
+                  <p class="text-xs sm:text-sm font-light mb-2 sm:mb-3" style="color: #666666;">Cape Town, South Africa</p>
+                  <p class="text-xs sm:text-sm font-light" style="color: #666666;">Founded and currently leads Along the Shaws Tours, a boutique travel and hospitality venture specializing in wine tourism, cultural storytelling, and luxury shuttle services across the Western Cape. Curating immersive itineraries that blend South Africa's iconic landmarks with hidden gems, ensuring guests experience both the heritage and heart of the region.</p>
+                </div>
+                <!-- Cape Town Day Tours -->
+                <div class="timeline-item relative pl-4 sm:pl-6" style="--accent-color: #D4AF37; --bg-color: #FFFFFF;">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 sm:mb-2">
+                    <h3 class="font-semibold text-base sm:text-lg" style="color: #1A1A40;">Tour Guide &amp; Driver</h3>
+                    <span class="text-xs font-medium px-2 sm:px-3 py-1 rounded-full mt-1 sm:mt-0 inline-block w-fit" style="background: #D4AF3715; color: #D4AF37;">2023 – Present</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium mb-1 sm:mb-2" style="color: #D4AF37;">Cape Town Day Tours</p>
+                  <p class="text-xs sm:text-sm font-light" style="color: #666666;">Delivering engaging day tours across Cape Town, ensuring guests experience both iconic landmarks and hidden gems. Specializing in wine tours that blend storytelling with wine education.</p>
+                </div>
+                <!-- African Story Wine Tours -->
+                <div class="timeline-item relative pl-4 sm:pl-6" style="--accent-color: #D4AF37; --bg-color: #FFFFFF;">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 sm:mb-2">
+                    <h3 class="font-semibold text-base sm:text-lg" style="color: #1A1A40;">Wine Tour Guide</h3>
+                    <span class="text-xs font-medium px-2 sm:px-3 py-1 rounded-full mt-1 sm:mt-0 inline-block w-fit" style="background: #D4AF3715; color: #D4AF37;">2023 – Present</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium mb-1 sm:mb-2" style="color: #D4AF37;">African Story Wine Tours</p>
+                  <p class="text-xs sm:text-sm font-light" style="color: #666666;">Curating premium wine tour experiences across the Western Cape, sharing the rich stories behind South Africa's acclaimed wine regions.</p>
+                </div>
+                <!-- Hyundai -->
+                <div class="timeline-item relative pl-4 sm:pl-6" style="--accent-color: #D4AF37; --bg-color: #FFFFFF;">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 sm:mb-2">
+                    <h3 class="font-semibold text-base sm:text-lg" style="color: #1A1A40;">Sales Executive</h3>
+                    <span class="text-xs font-medium px-2 sm:px-3 py-1 rounded-full mt-1 sm:mt-0 inline-block w-fit" style="background: #D4AF3715; color: #D4AF37;">2021 – 2023</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium mb-1 sm:mb-2" style="color: #D4AF37;">Hyundai Paarden Eiland</p>
+                  <p class="text-xs sm:text-sm font-light" style="color: #666666;">Driving vehicle sales performance through relationship-building and consultative selling in a competitive automotive dealership environment.</p>
+                </div>
+                <!-- Travwithdon -->
+                <div class="timeline-item relative pl-4 sm:pl-6" style="--accent-color: #D4AF37; --bg-color: #FFFFFF;">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 sm:mb-2">
+                    <h3 class="font-semibold text-base sm:text-lg" style="color: #1A1A40;">Owner &amp; Tour Operator</h3>
+                    <span class="text-xs font-medium px-2 sm:px-3 py-1 rounded-full mt-1 sm:mt-0 inline-block w-fit" style="background: #D4AF3715; color: #D4AF37;">2018 – 2020</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium mb-1 sm:mb-2" style="color: #D4AF37;">Travwithdon Shuttle &amp; Tours</p>
+                  <p class="text-xs sm:text-sm font-light" style="color: #666666;">Founded and operated a shuttle and tour service, managing all aspects from route planning and client relations to marketing and daily operations.</p>
+                </div>
+                <!-- Athlone Toyota -->
+                <div class="timeline-item relative pl-4 sm:pl-6" style="--accent-color: #D4AF37; --bg-color: #FFFFFF;">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 sm:mb-2">
+                    <h3 class="font-semibold text-base sm:text-lg" style="color: #1A1A40;">Sales Executive</h3>
+                    <span class="text-xs font-medium px-2 sm:px-3 py-1 rounded-full mt-1 sm:mt-0 inline-block w-fit" style="background: #D4AF3715; color: #D4AF37;">2014 – 2018</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium mb-1 sm:mb-2" style="color: #D4AF37;">Athlone Toyota</p>
+                  <p class="text-xs sm:text-sm font-light" style="color: #666666;">Consistently achieved sales targets through exceptional customer service, product knowledge, and building long-term client relationships.</p>
+                </div>
+                <!-- Table View Toyota -->
+                <div class="timeline-item relative pl-4 sm:pl-6" style="--accent-color: #D4AF37; --bg-color: #FFFFFF;">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 sm:mb-2">
+                    <h3 class="font-semibold text-base sm:text-lg" style="color: #1A1A40;">Sales Executive</h3>
+                    <span class="text-xs font-medium px-2 sm:px-3 py-1 rounded-full mt-1 sm:mt-0 inline-block w-fit" style="background: #D4AF3715; color: #D4AF37;">2012 – 2014</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium mb-1 sm:mb-2" style="color: #D4AF37;">Table View Toyota</p>
+                  <p class="text-xs sm:text-sm font-light" style="color: #666666;">Delivered strong sales results in a high-volume dealership, honing consultative sales techniques and customer retention strategies.</p>
+                </div>
+                <!-- Earlier Roles -->
+                <div class="timeline-item relative pl-4 sm:pl-6" style="--accent-color: #D4AF37; --bg-color: #FFFFFF;">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 sm:mb-2">
+                    <h3 class="font-semibold text-base sm:text-lg" style="color: #1A1A40;">Sales Executive</h3>
+                    <span class="text-xs font-medium px-2 sm:px-3 py-1 rounded-full mt-1 sm:mt-0 inline-block w-fit" style="background: #D4AF3715; color: #D4AF37;">2010 – 2011</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium mb-1 sm:mb-2" style="color: #D4AF37;">Hyundai Diepriver &amp; Kenilworth Toyota</p>
+                  <p class="text-xs sm:text-sm font-light" style="color: #666666;">Launched automotive sales career, building a strong foundation in client engagement, product demonstration, and closing techniques.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Featured Tours Section -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-16">
+        <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 md:p-8 anim-fade-up" style="background: #FFFFFF; border: 1px solid #D4AF37;">
+          <div class="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+            <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+              <i data-lucide="map" style="width:18px;height:18px;color:#D4AF37;"></i>
+            </div>
+            <h2 class="font-heading text-xl sm:text-2xl" style="color: #1A1A40;">Featured Tours &amp; Itineraries</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <!-- Tour 1 -->
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: #D4AF3715; border: 1px solid #D4AF37;">
+              <h3 id="tour-1-title" class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">Cape Winelands Explorer</h3>
+              <p id="tour-1-desc" class="text-xs sm:text-sm font-light" style="color: #666666;">Full-day wine tour through Stellenbosch and Franschhoek, including cellar visits and tastings.</p>
+            </div>
+            <!-- Tour 2 -->
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: #D4AF3715; border: 1px solid #D4AF37;">
+              <h3 id="tour-2-title" class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">Cape Town City &amp; Table Mountain</h3>
+              <p id="tour-2-desc" class="text-xs sm:text-sm font-light" style="color: #666666;">Half-day cultural tour covering Bo-Kaap, Company's Garden, and Table Mountain cableway.</p>
+            </div>
+            <!-- Tour 3 -->
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: #D4AF3715; border: 1px solid #D4AF37;">
+              <h3 id="tour-3-title" class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">Custom Shuttle Routes</h3>
+              <p id="tour-3-desc" class="text-xs sm:text-sm font-light" style="color: #666666;">Private transfers and tailored transport services with GPS-optimized planning.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Client Testimonials Carousel -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-16">
+        <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 md:p-8 anim-fade-up" style="background: #FFFFFF; border: 1px solid #D4AF37;">
+          <div class="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+            <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+              <i data-lucide="star" style="width:18px;height:18px;color:#D4AF37;"></i>
+            </div>
+            <h2 class="font-heading text-xl sm:text-2xl" style="color: #1A1A40;">Client Testimonials</h2>
+          </div>
+          <div class="carousel-container" style="background: #F5F5F5; border-radius: 12px; padding: 24px 16px; min-height: 180px;">
+            <div class="carousel-track" id="testimonials-carousel">
+              <!-- Testimonial 1 -->
+              <div class="carousel-slide flex flex-col justify-center items-center text-center px-4 sm:px-8">
+                <div class="mb-4 sm:mb-6">
+                  <i data-lucide="quote" style="width:28px;height:28px;color:#D4AF37;opacity:0.3;"></i>
+                </div>
+                <p id="testimonial-1-text" class="text-sm sm:text-lg font-light mb-4 sm:mb-6 max-w-lg" style="color: #666666; line-height: 1.6;">"Donovan made our Cape Town experience unforgettable. His knowledge, humor, and professionalism were top-tier."</p>
+                <p id="testimonial-1-author" class="text-xs sm:text-sm font-medium" style="color: #D4AF37;">— Sarah M., Canada</p>
+              </div>
+              <!-- Testimonial 2 -->
+              <div class="carousel-slide flex flex-col justify-center items-center text-center px-4 sm:px-8">
+                <div class="mb-4 sm:mb-6">
+                  <i data-lucide="quote" style="width:28px;height:28px;color:#D4AF37;opacity:0.3;"></i>
+                </div>
+                <p id="testimonial-2-text" class="text-sm sm:text-lg font-light mb-4 sm:mb-6 max-w-lg" style="color: #666666; line-height: 1.6;">"The wine tour was the highlight of our trip. Donovan's storytelling brought every vineyard to life."</p>
+                <p id="testimonial-2-author" class="text-xs sm:text-sm font-medium" style="color: #D4AF37;">— Thomas &amp; Ingrid, Germany</p>
+              </div>
+            </div>
+            <!-- Carousel Controls --> 
+            <button class="carousel-btn prev" id="testimonials-prev" aria-label="Previous testimonial"> <i data-lucide="chevron-left" style="width:18px;height:18px;"></i> </button> 
+            <button class="carousel-btn next" id="testimonials-next" aria-label="Next testimonial"> <i data-lucide="chevron-right" style="width:18px;height:18px;"></i> </button> 
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+              <button class="carousel-dot active" id="testimonials-dot-0" aria-label="Go to testimonial 1"></button> 
+              <button class="carousel-dot" id="testimonials-dot-1" aria-label="Go to testimonial 2"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Development Goals Section -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-16">
+        <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 md:p-8 anim-fade-up" style="background: #FFFFFF; border: 1px solid #D4AF37;">
+          <div class="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+            <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+              <i data-lucide="target" style="width:18px;height:18px;color:#D4AF37;"></i>
+            </div>
+            <h2 class="font-heading text-xl sm:text-2xl" style="color: #1A1A40;">Professional Development Goals</h2>
+          </div>
+          <div class="space-y-2 sm:space-y-3">
+            <div class="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg" style="background: #F5F5F5;">
+              <div class="w-5 sm:w-6 h-5 sm:h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background: #D4AF37;">
+                <i data-lucide="check" style="width:12px;height:12px;color:#FFFFFF;"></i>
+              </div>
+              <p id="dev-goal-1" class="text-xs sm:text-sm font-light" style="color: #666666;">Pursue advanced eco-tourism certification</p>
+            </div>
+            <div class="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg" style="background: #F5F5F5;">
+              <div class="w-5 sm:w-6 h-5 sm:h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background: #D4AF37;">
+                <i data-lucide="check" style="width:12px;height:12px;color:#FFFFFF;"></i>
+              </div>
+              <p id="dev-goal-2" class="text-xs sm:text-sm font-light" style="color: #666666;">Achieve fluency in German &amp; Spanish</p>
+            </div>
+            <div class="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg" style="background: #F5F5F5;">
+              <div class="w-5 sm:w-6 h-5 sm:h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background: #D4AF37;">
+                <i data-lucide="check" style="width:12px;height:12px;color:#FFFFFF;"></i>
+              </div>
+              <p id="dev-goal-3" class="text-xs sm:text-sm font-light" style="color: #666666;">Launch a YouTube channel showcasing South African travel gems</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Visual Showcase Gallery -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-16">
+        <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 md:p-8 anim-fade-up" style="background: #FFFFFF; border: 1px solid #D4AF37;">
+          <div class="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+            <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+              <i data-lucide="image" style="width:18px;height:18px;color:#D4AF37;"></i>
+            </div>
+            <h2 class="font-heading text-xl sm:text-2xl" style="color: #1A1A40;">Visual Showcase</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <!-- Headshot Placeholder -->
+            <div class="gallery-item" style="aspect-ratio: 3/4; background: linear-gradient(135deg, #D4AF3715, #D4AF3708); overflow: hidden;">
+              <img src="https://static.wixstatic.com/media/bc8184_a5519ade56c34cbfba94b64e111c15a5~mv2.jpeg" alt="Donovan Shaw Professional Headshot" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="console.error('Headshot image failed to load:', this.src); this.parentElement.style.background='linear-gradient(135deg, #D4AF3715, #D4AF3708)'; this.style.display='none';">
+            </div>
+            <!-- Tour Guide In Action -->
+            <div class="gallery-item" style="aspect-ratio: 1/1; background: linear-gradient(135deg, #D4AF3715, #D4AF3708); overflow: hidden;">
+              <img src="https://static.wixstatic.com/media/db20dc_ee05a862917647d6afbfe09340e4f284~mv2.jpg" alt="Vineyard Tour" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="console.error('Vineyard tour image failed to load:', this.src); this.parentElement.style.background='linear-gradient(135deg, #D4AF3715, #D4AF3708)'; this.style.display='none';">
+            </div>
+            <!-- Branded Van -->
+            <div class="gallery-item" style="aspect-ratio: 4/3; background: linear-gradient(135deg, #D4AF3715, #D4AF3708); overflow: hidden;">
+              <img src="https://static.wixstatic.com/media/bc8184_fee8810c5f6947429c856c3b1dcaec84~mv2.jpeg" alt="Travwithdon Shuttle" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;" onerror="console.error('Shuttle image failed to load:', this.src); this.parentElement.style.background='linear-gradient(135deg, #D4AF3715, #D4AF3708)'; this.style.display='none';">
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Skills & Passion Section -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-16">
+        <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 md:p-8 anim-fade-up" style="background: #FFFFFF; border: 1px solid #D4AF37;">
+          <div class="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+            <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+              <i data-lucide="flame" style="width:18px;height:18px;color:#D4AF37;"></i>
+            </div>
+            <h2 class="font-heading text-xl sm:text-2xl" style="color: #1A1A40;">Skills &amp; Passion</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: #D4AF3715; border: 1px solid #D4AF37;">
+              <h3 class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">🎯 Client Experience</h3>
+              <p class="text-xs sm:text-sm font-light" style="color: #666666;">Turning every interaction into a memorable moment. From personalized greetings to attentive service, ensuring guests feel valued and cared for.</p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: #D4AF3715; border: 1px solid #D4AF37;">
+              <h3 class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">🏃 Adventure &amp; Planning</h3>
+              <p class="text-xs sm:text-sm font-light" style="color: #666666;">Marathon runner with a strategic mind for meticulous planning. Bringing both energy and organization to every tour and project.</p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: #D4AF3715; border: 1px solid #D4AF37;">
+              <h3 class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">🌍 Cultural Curiosity</h3>
+              <p class="text-xs sm:text-sm font-light" style="color: #666666;">Exploring new languages, cultures, and hidden gems across South Africa. Passionate about sharing authentic stories and perspectives.</p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: #D4AF3715; border: 1px solid #D4AF37;">
+              <h3 class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">💬 Sales &amp; Communication</h3>
+              <p class="text-xs sm:text-sm font-light" style="color: #666666;">Years of experience connecting with clients and understanding their needs. Building trust through authentic dialogue and expert recommendations.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+      <!-- Expertise Matrix -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-16">
+        <section class="section-card rounded-lg sm:rounded-2xl p-4 sm:p-6 md:p-8 anim-fade-up" style="background: #FFFFFF; border: 1px solid #D4AF37;">
+          <div class="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
+            <div class="w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #D4AF3715;">
+              <i data-lucide="grid-3x3" style="width:18px;height:18px;color:#D4AF37;"></i>
+            </div>
+            <h2 class="font-heading text-xl sm:text-2xl" style="color: #1A1A40;">Expertise Matrix</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            <!-- Hospitality & Tourism -->
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: linear-gradient(135deg, #D4AF3715, #D4AF3708); border: 1px solid #D4AF37;">
+              <h3 id="expertise-hospitality" class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">🍷 Hospitality &amp; Tourism</h3>
+              <ul class="space-y-1 sm:space-y-2 text-xs sm:text-sm font-light" style="color: #666666;">
+                <li>• Certified Sommelier – Wine knowledge, pairing, cellar tours</li>
+                <li>• Cultural Storytelling – Turning history and local culture into engaging narratives</li>
+                <li>• Eco‑Tourism Guiding – Sustainable travel practices, conservation awareness</li>
+                <li>• Event Hosting &amp; Guest Relations – Managing groups, VIP clients, special occasions</li>
+                <li>• Destination Management – Designing itineraries, logistics, partnerships</li>
+              </ul>
+            </div>
+            <!-- Sales & Business -->
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: linear-gradient(135deg, #D4AF3715, #D4AF3708); border: 1px solid #D4AF37;">
+              <h3 id="expertise-sales" class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">💼 Sales &amp; Business</h3>
+              <ul class="space-y-1 sm:space-y-2 text-xs sm:text-sm font-light" style="color: #666666;">
+                <li>• Upselling &amp; Cross‑Selling – Premium tour packaging</li>
+                <li>• Brand Development – Building tourism and hospitality identity</li>
+                <li>• Digital Marketing – Social media campaigns, SEO optimization</li>
+                <li>• Business Operations – Shuttle/tour services, compliance, safety standards</li>
+              </ul>
+            </div>
+            <!-- Communication & Languages -->
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: linear-gradient(135deg, #D4AF3715, #D4AF3708); border: 1px solid #D4AF37;">
+              <h3 id="expertise-communication" class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">🌍 Communication &amp; Languages</h3>
+              <ul class="space-y-1 sm:space-y-2 text-xs sm:text-sm font-light" style="color: #666666;">
+                <li>• Multilingual Communication – English, Afrikaans, German (learning), Spanish (learning)</li>
+                <li>• Public Speaking &amp; Presentation – Confident group leadership</li>
+                <li>• Intercultural Competence – Navigating diverse client backgrounds with sensitivity</li>
+              </ul>
+            </div>
+            <!-- Technical & Modern -->
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: linear-gradient(135deg, #D4AF3715, #D4AF3708); border: 1px solid #D4AF37;">
+              <h3 id="expertise-technical" class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">🛠 Technical &amp; Modern</h3>
+              <ul class="space-y-1 sm:space-y-2 text-xs sm:text-sm font-light" style="color: #666666;">
+                <li>• Route Planning &amp; GPS Navigation – Efficient transport management</li>
+                <li>• Photography &amp; Videography – Capturing tours for marketing and memories</li>
+                <li>• AI‑Assisted Tour Design – Using Canva AI for interactive itineraries</li>
+                <li>• First Aid &amp; Safety Management – Certified, ensuring client wellbeing</li>
+              </ul>
+            </div>
+            <!-- Lifestyle & Personal Branding -->
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: linear-gradient(135deg, #D4AF3715, #D4AF3708); border: 1px solid #D4AF37;">
+              <h3 id="expertise-lifestyle" class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">🏆 Lifestyle &amp; Personal Branding</h3>
+              <ul class="space-y-1 sm:space-y-2 text-xs sm:text-sm font-light" style="color: #666666;">
+                <li>• Marathon Discipline – Endurance, planning, resilience</li>
+                <li>• Wine &amp; Culinary Pairing – Linking food and wine experiences</li>
+                <li>• Luxury Experience Design – Curating cinematic, high‑end travel moments</li>
+                <li>• Leadership &amp; Mentorship – Training junior guides or sales staff</li>
+              </ul>
+            </div>
+            <!-- Leadership & Strategy -->
+            <div class="p-4 sm:p-5 rounded-lg sm:rounded-xl" style="background: linear-gradient(135deg, #D4AF3715, #D4AF3708); border: 1px solid #D4AF37;">
+              <h3 class="font-semibold text-base sm:text-lg mb-2 sm:mb-3" style="color: #D4AF37;">📈 Leadership &amp; Strategy</h3>
+              <ul class="space-y-1 sm:space-y-2 text-xs sm:text-sm font-light" style="color: #666666;">
+                <li>• Team Leadership – Mentoring junior guides and sales staff</li>
+                <li>• Strategic Planning – Designing growth strategies for tourism ventures</li>
+                <li>• Reputation Management – Building trust and brand credibility</li>
+                <li>• Partnership Development – Collaborating with hotels, wineries, and agencies</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="w-full py-8 sm:py-12 text-center" style="background: #FFFFFF; border-top: 1px solid #D4AF37;">
+      <div class="flex flex-wrap justify-center gap-3 sm:gap-6 mb-6 px-4">
+        <a href="https://www.alongtheshaws.com/" target="_blank" rel="noopener noreferrer" class="social-icon" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #D4AF3715; border: 2px solid #D4AF37; flex-shrink: 0;" aria-label="Website"> <i data-lucide="globe" style="width: 18px; height: 18px; color: #D4AF37; transition: all 0.3s ease;"></i> </a> 
+        <a href="https://facebook.com/donovanshaw" target="_blank" rel="noopener noreferrer" class="social-icon" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #D4AF3715; border: 2px solid #D4AF37; flex-shrink: 0;" aria-label="Facebook"> <i data-lucide="facebook" style="width: 18px; height: 18px; color: #D4AF37; transition: all 0.3s ease;"></i> </a> 
+        <a href="https://instagram.com/donovanshaw" target="_blank" rel="noopener noreferrer" class="social-icon" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #D4AF3715; border: 2px solid #D4AF37; flex-shrink: 0;" aria-label="Instagram"> <i data-lucide="instagram" style="width: 18px; height: 18px; color: #D4AF37; transition: all 0.3s ease;"></i> </a> 
+        <a href="https://linkedin.com/in/donovanshaw" target="_blank" rel="noopener noreferrer" class="social-icon" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #D4AF3715; border: 2px solid #D4AF37; flex-shrink: 0;" aria-label="LinkedIn"> <i data-lucide="linkedin" style="width: 18px; height: 18px; color: #D4AF37; transition: all 0.3s ease;"></i> </a>
+      </div>
+      <div class="px-4">
+        <a href="https://wa.me/27680308407" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium transition-all duration-200 text-sm sm:text-base" style="background: #25D366; color: #FFFFFF; text-decoration: none; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3); display: inline-flex;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 16px rgba(37, 211, 102, 0.4)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 12px rgba(37, 211, 102, 0.3)';"> <i data-lucide="message-circle" style="width: 16px; height: 16px;"></i> <span>Message on WhatsApp</span> </a>
+      </div>
+    </footer>
+  </div>
+  
+  <script>
+    // Element SDK
+    const defaultConfig = {
+      full_name: 'Donovan Shaw',
+      job_title: 'Tour Guide | Sales Executive | Hospitality Professional',
+      summary_text: 'Passionate tourism and sales professional with over a decade of experience in guiding, hospitality, and automotive sales. Skilled at creating memorable client experiences, blending deep local knowledge with exceptional customer service. Proven ability to build trust, drive sales, and deliver tours that showcase the beauty and culture of South Africa. Enthusiastic about continuous learning, multilingual growth, and inspiring clients through authentic storytelling.',
+      phone_number: '+27 68 0308 407',
+      email_address: 'alongtheshaws@gmail.com',
+      location: 'Cape Town, South Africa',
+      achievement_1: 'Marathon runner with Comrades ambitions',
+      achievement_2: 'Founded and operated successful shuttle business',
+      achievement_3: 'Fluent in English & Afrikaans, aspiring polyglot',
+      tour_1_title: 'Cape Winelands Explorer',
+      tour_1_desc: 'Full-day wine tour through Stellenbosch and Franschhoek, including cellar visits and tastings.',
+      tour_2_title: 'Cape Town City & Table Mountain',
+      tour_2_desc: 'Half-day cultural tour covering Bo-Kaap, Company\'s Garden, and Table Mountain cableway.',
+      tour_3_title: 'Custom Shuttle Routes',
+      tour_3_desc: 'Private transfers and tailored transport services with GPS-optimized planning.',
+      testimonial_1_text: '"Donovan made our Cape Town experience unforgettable. His knowledge, humor, and professionalism were top-tier."',
+      testimonial_1_author: '— Sarah M., Canada',
+      testimonial_2_text: '"The wine tour was the highlight of our trip. Donovan\'s storytelling brought every vineyard to life."',
+      testimonial_2_author: '— Thomas & Ingrid, Germany',
+      dev_goal_1: 'Pursue advanced eco-tourism certification',
+      dev_goal_2: 'Achieve fluency in German & Spanish',
+      dev_goal_3: 'Launch a YouTube channel showcasing South African travel gems',
+      background_color: '#1A1A2E',
+      surface_color: '#12122A',
+      text_color: '#E8E8E8',
+      accent_color: '#D4A853',
+      muted_text_color: '#B0B0C0',
+      font_family: 'Outfit',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const name = config.full_name || defaultConfig.full_name;
+      const title = config.job_title || defaultConfig.job_title;
+      const summary = config.summary_text || defaultConfig.summary_text;
+      const phone = config.phone_number || defaultConfig.phone_number;
+      const email = config.email_address || defaultConfig.email_address;
+      const loc = config.location || defaultConfig.location;
+
+      // Update text content
+      const heroName = document.getElementById('hero-name');
+      if (heroName) heroName.textContent = name;
+
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) heroTitle.textContent = title;
+
+      const summaryEl = document.getElementById('summary-text');
+      if (summaryEl) summaryEl.textContent = summary;
+
+      const phoneEl = document.getElementById('hero-phone');
+      if (phoneEl) phoneEl.textContent = phone;
+
+      const emailEl = document.getElementById('hero-email');
+      if (emailEl) emailEl.textContent = email;
+
+      const locEl = document.getElementById('hero-location');
+      if (locEl) locEl.textContent = loc;
+
+      // Achievements
+      const ach1 = document.getElementById('achievement-1');
+      if (ach1) ach1.textContent = config.achievement_1 || defaultConfig.achievement_1;
+
+      const ach2 = document.getElementById('achievement-2');
+      if (ach2) ach2.textContent = config.achievement_2 || defaultConfig.achievement_2;
+
+      const ach3 = document.getElementById('achievement-3');
+      if (ach3) ach3.textContent = config.achievement_3 || defaultConfig.achievement_3;
+
+      // Tours
+      const tour1Title = document.getElementById('tour-1-title');
+      if (tour1Title) tour1Title.textContent = config.tour_1_title || defaultConfig.tour_1_title;
+
+      const tour1Desc = document.getElementById('tour-1-desc');
+      if (tour1Desc) tour1Desc.textContent = config.tour_1_desc || defaultConfig.tour_1_desc;
+
+      const tour2Title = document.getElementById('tour-2-title');
+      if (tour2Title) tour2Title.textContent = config.tour_2_title || defaultConfig.tour_2_title;
+
+      const tour2Desc = document.getElementById('tour-2-desc');
+      if (tour2Desc) tour2Desc.textContent = config.tour_2_desc || defaultConfig.tour_2_desc;
+
+      const tour3Title = document.getElementById('tour-3-title');
+      if (tour3Title) tour3Title.textContent = config.tour_3_title || defaultConfig.tour_3_title;
+
+      const tour3Desc = document.getElementById('tour-3-desc');
+      if (tour3Desc) tour3Desc.textContent = config.tour_3_desc || defaultConfig.tour_3_desc;
+
+      // Testimonials
+      const test1Text = document.getElementById('testimonial-1-text');
+      if (test1Text) test1Text.textContent = config.testimonial_1_text || defaultConfig.testimonial_1_text;
+
+      const test1Author = document.getElementById('testimonial-1-author');
+      if (test1Author) test1Author.textContent = config.testimonial_1_author || defaultConfig.testimonial_1_author;
+
+      const test2Text = document.getElementById('testimonial-2-text');
+      if (test2Text) test2Text.textContent = config.testimonial_2_text || defaultConfig.testimonial_2_text;
+
+      const test2Author = document.getElementById('testimonial-2-author');
+      if (test2Author) test2Author.textContent = config.testimonial_2_author || defaultConfig.testimonial_2_author;
+
+      // Development goals
+      const devGoal1 = document.getElementById('dev-goal-1');
+      if (devGoal1) devGoal1.textContent = config.dev_goal_1 || defaultConfig.dev_goal_1;
+
+      const devGoal2 = document.getElementById('dev-goal-2');
+      if (devGoal2) devGoal2.textContent = config.dev_goal_2 || defaultConfig.dev_goal_2;
+
+      const devGoal3 = document.getElementById('dev-goal-3');
+      if (devGoal3) devGoal3.textContent = config.dev_goal_3 || defaultConfig.dev_goal_3;
+
+      // Initials
+      const initialsEl = document.getElementById('avatar-initials');
+      if (initialsEl) {
+        const parts = name.split(' ');
+        initialsEl.textContent = parts.map(p => p.charAt(0).toUpperCase()).join('').slice(0, 2);
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+          },
+          {
+            get: () => config.muted_text_color || defaultConfig.muted_text_color,
+            set: (v) => { config.muted_text_color = v; window.elementSdk.setConfig({ muted_text_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['full_name', config.full_name || defaultConfig.full_name],
+        ['job_title', config.job_title || defaultConfig.job_title],
+        ['summary_text', config.summary_text || defaultConfig.summary_text],
+        ['phone_number', config.phone_number || defaultConfig.phone_number],
+        ['email_address', config.email_address || defaultConfig.email_address],
+        ['location', config.location || defaultConfig.location],
+        ['achievement_1', config.achievement_1 || defaultConfig.achievement_1],
+        ['achievement_2', config.achievement_2 || defaultConfig.achievement_2],
+        ['achievement_3', config.achievement_3 || defaultConfig.achievement_3],
+        ['tour_1_title', config.tour_1_title || defaultConfig.tour_1_title],
+        ['tour_1_desc', config.tour_1_desc || defaultConfig.tour_1_desc],
+        ['tour_2_title', config.tour_2_title || defaultConfig.tour_2_title],
+        ['tour_2_desc', config.tour_2_desc || defaultConfig.tour_2_desc],
+        ['tour_3_title', config.tour_3_title || defaultConfig.tour_3_title],
+        ['tour_3_desc', config.tour_3_desc || defaultConfig.tour_3_desc],
+        ['testimonial_1_text', config.testimonial_1_text || defaultConfig.testimonial_1_text],
+        ['testimonial_1_author', config.testimonial_1_author || defaultConfig.testimonial_1_author],
+        ['testimonial_2_text', config.testimonial_2_text || defaultConfig.testimonial_2_text],
+        ['testimonial_2_author', config.testimonial_2_author || defaultConfig.testimonial_2_author],
+        ['dev_goal_1', config.dev_goal_1 || defaultConfig.dev_goal_1],
+        ['dev_goal_2', config.dev_goal_2 || defaultConfig.dev_goal_2],
+        ['dev_goal_3', config.dev_goal_3 || defaultConfig.dev_goal_3]
+      ]);
+    }
+
+    // Carousel functionality
+    function initCarousel(carouselId, prevBtnId, nextBtnId, indicatorPrefix, slideCount) {
+      let currentSlide = 0;
+      const carousel = document.getElementById(carouselId);
+      const prevBtn = document.getElementById(prevBtnId);
+      const nextBtn = document.getElementById(nextBtnId);
+      
+      // Prevent event bubbling from buttons
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+          updateCarousel();
+        });
+      }
+      
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentSlide = (currentSlide + 1) % slideCount;
+          updateCarousel();
+        });
+      }
+      
+      function updateCarousel() {
+        if (carousel) {
+          carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        for (let i = 0; i < slideCount; i++) {
+          const dot = document.getElementById(`${indicatorPrefix}-${i}`);
+          if (dot) {
+            if (i === currentSlide) {
+              dot.classList.add('active');
+            } else {
+              dot.classList.remove('active');
+            }
+          }
+        }
+      }
+      
+      for (let i = 0; i < slideCount; i++) {
+        const dot = document.getElementById(`${indicatorPrefix}-${i}`);
+        if (dot) {
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentSlide = i;
+            updateCarousel();
+          });
+        }
+      }
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Initialize Lucide icons and carousel
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initCarousel('testimonials-carousel', 'testimonials-prev', 'testimonials-next', 'testimonials-dot', 2);
+    });
+  </script>
+ </body>
+</html>
